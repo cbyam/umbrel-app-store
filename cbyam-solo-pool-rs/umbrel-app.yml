@@ -2,7 +2,7 @@ manifestVersion: 1
 id: cbyam-solo-pool-rs
 category: bitcoin
 name: Solo Pool RS
-version: "1.0.0"
+version: "1.1.1"
 tagline: Solo-mine Bitcoin over Stratum V1 & V2 — 100% of every block to your address
 icon: https://raw.githubusercontent.com/cbyam/umbrel-app-store/main/cbyam-solo-pool-rs/icon.svg
 description: >-
@@ -37,14 +37,17 @@ description: >-
   reachable, until a valid address for your node's network is saved — every
   block reward goes to that address and nowhere else.
 releaseNotes: >-
-  v1.0.0 is the first stable release. The config file, the Stratum V1 and V2
-  behaviour miners see, the dashboard's JSON and the metric names are now
-  promised not to change incompatibly within 1.x. Mining is unchanged from
-  0.6.13. The Best share card now shows your best share as a percentage of
-  network difficulty, very small percentages no longer appear in exponent
-  form, and the Powerball comparison says what it compares. If you scrape
-  /metrics with Prometheus: the four summary metrics deprecated in 0.6.12
-  are gone, so switch any panel or alert to their replacements.
+  v1.1.1 adds template policy, an experimental option that is off by default
+  and needs a config edit to turn on. Observe mode reports which
+  transactions in each block template Bitcoin Knots' data-carrier and token
+  rules would decline; enforce mode keeps them out of the blocks the pool
+  mines. With it off, mining is unchanged from 1.0.0. The dashboard gains a
+  top bar with the network badge, and the Mining paused, Node stale and
+  Stats not saving warnings now sit there, so they stay visible on a phone.
+  Help links open the documentation site. The Stratum V2 libraries moved to
+  a newer release with nothing changed on the wire. 1.1.1 fixes enforce mode
+  leaving miners without new work when the node refused a fee change for a
+  transaction with dust outputs.
 
 developer: Chuck Byam
 website: https://github.com/cbyam/solo-pool-rs

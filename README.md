@@ -74,6 +74,20 @@ Bitcoin Node 1.4.0 app on regtest):
   were accepted by the node, a Stratum V2 client completed the Noise
   handshake and received work, and after an app restart the same state held
   and a fourth block was accepted. The boot log held no warnings.
+- **Update in place** (1.0.0 to 1.1.1, 2026-12-05): the same steps. The
+  payout address, the 28 found blocks, the SV2 identity key and
+  `config.toml` carried over unchanged, and the boot log held no warnings.
+  108 blocks mined over Stratum V1 were accepted by the node, and a Stratum
+  V2 client completed the Noise handshake and received work.
+- **Template policy, enforce mode** (1.1.1, 2026-12-05, Bitcoin Core 31.1
+  in the Bitcoin Node app): with `mode = "enforce"` and the node's rawtx
+  feed (port 28333) set in `config.toml`, a transaction with a 120-byte
+  OP_RETURN got a fee delta within seconds of reaching the mempool and was
+  left out of the next block, while a plain payment and an 80-byte
+  OP_RETURN (inside the 83-byte default) were mined in it. The coinbase paid
+  the subsidy plus the fees of the transactions in the block. With the
+  policy turned off again, the restart cancelled the delta and the next
+  block included the transaction.
 
 The restart and update tests ran the package submitted to the official
 Umbrel store, which uses the same image and wiring as this one under a
